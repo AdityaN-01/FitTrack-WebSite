@@ -1,0 +1,310 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+            font-size: 28px;
+            color: #333;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Gym Container */
+        .gym-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Gym Card */
+        .gym-card {
+            background: #fff;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-in-out forwards;
+        }
+
+        .gym-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Gym Image Slideshow */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .prev { left: 5px; }
+        .next { right: 5px; }
+
+        /* Button Animation */
+        .register-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background: #007bff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .register-btn:hover {
+            background: #00ff34;
+            transform: scale(1.1);
+        }
+
+        /* Modal (Popup) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            width: 300px;
+            animation: slideDown 0.5s ease-in-out;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🏋️‍♂️ Popular Gyms in Mumbai</h2>
+    <div class="gym-container" id="gymList"></div>
+
+    <!-- Registration Modal -->
+    <div id="gymModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Register for Gym</h3>
+            <form id="gymForm" onsubmit="submitForm(event)">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+
+                <label for="gymName">Gym Name:</label>
+                <input type="text" id="gymName" readonly>
+
+                <label for="paymentMethod">Payment Method:</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Credit/Debit Card">Credit/Debit Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Net Banking">Net Banking</option>
+                </select>
+
+                <button type="submit">Proceed to Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(gymName) {
+            document.getElementById("gymName").value = gymName;
+            let modal = document.getElementById("gymModal");
+            modal.style.display = "flex";
+            setTimeout(() => modal.classList.add("show"), 10);
+        }
+
+        function closeModal() {
+            let modal = document.getElementById("gymModal");
+            modal.classList.remove("show");
+            setTimeout(() => modal.style.display = "none", 300);
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const gymName = document.getElementById("gymName").value;
+            const paymentMethod = document.getElementById("paymentMethod").value;
+
+            if (name && email && gymName && paymentMethod) {
+                alert(`Registration Successful!\nName: ${name}\nEmail: ${email}\nGym: ${gymName}\nPayment: ${paymentMethod}`);
+                closeModal();
+            } else {
+                alert("Please fill out all fields.");
+            }
+        }
+        const gyms = {
+            "I Think Fitness": {
+                price: "2000rs",
+                address: "Bandra West, Mumbai",
+                description: "A premier gym with strength and conditioning training.",
+                images: ["I Think Fitness1.jpg", "I Think Fitness2.jpg", "I Think Fitness3.jpg"]
+            },
+            "Fitness Zone": {
+                price: "2500rs",
+                address: "Andheri West, Mumbai",
+                description: "Founded by Yasmin Karachiwala, specializes in Pilates.",
+                images: ["Fitness Zone1.jpg", "Fitness Zone2.jpg", "Fitness Zone3.jpg"]
+            },
+            "Antigravity Club": {
+                price: "3000rs",
+                address: "Lower Parel, Mumbai",
+                description: "A premium fitness club offering HIIT, strength training, and yoga.",
+                images: ["Antigravity Club1.jpg", "Antigravity Club2.jpg", "Antigravity Club3.jpg"]
+            },
+            "Flyzone Fitness": {
+                price: "3500rs",
+                address: "Andheri East, Mumbai",
+                description: "Well-known for aerial yoga and unique workout programs.",
+                images: ["diet1.jpg", "diet2.jpg", "diet3.jpg"]
+            },
+            "Waves Gym": {
+                price: "4000rs",
+                address: "Bandra, Mumbai",
+                description: "State-of-the-art gym with personal training and strength conditioning.",
+                images: ["diet1.jpg", "diet2.jpg", "diet3.jpg"]
+            },
+            "Gold’s Gym": {
+                price: "4500rs",
+                address: "Juhu, Mumbai",
+                description: "One of the best gyms with world-class facilities and trainers.",
+                images: ["Golds Gym1.jpg", "Golds Gym2.jpg", "Golds Gym3.jpg"]
+            },
+            "Muscle Factory": {
+                price: "2200rs",
+                address: "Dadar, Mumbai",
+                description: "Best for bodybuilding, strength training, and endurance workouts.",
+                images: ["Muscle Factory1.jpg", "Muscle Factory2.jpg", "Muscle Factory3.jpg"]
+            },
+            "Fithub Elite": {
+                price: "2800rs",
+                address: "Goregaon, Mumbai",
+                description: "A premium gym with personalized training and modern equipment.",
+                images: ["Fithub Elite1.jpg", "Fithub Elite2.jpg", "Fithub Elite3.jpg"]
+            }
+        };
+
+
+        function displayGyms() {
+            const gymListContainer = document.getElementById("gymList");
+            Object.keys(gyms).forEach((gymName, index) => {
+                const gym = gyms[gymName];
+                const gymCard = document.createElement("div");
+                gymCard.classList.add("gym-card");
+
+                let slides = gym.images.map((img, i) =>
+                    `<img class="slide slide-${index} ${i === 0 ? 'active' : ''}" src="${img}">`
+                ).join("");
+
+                gymCard.innerHTML = `
+                    <div class="slideshow-container">
+                        ${slides}
+                        <button class="prev" onclick="changeSlide(${index}, -1)">&#10094;</button>
+                        <button class="next" onclick="changeSlide(${index}, 1)">&#10095;</button>
+                    </div>
+                    <div class="gym-content">
+                        <h3>${gymName}</h3>
+                        <p><strong> Price:</strong> ${gym.price}</p>
+                        <p>${gym.description}</p>
+                        <button class="register-btn" onclick="openModal('${gymName}')">Join Now</button>
+                    </div>
+                `;
+
+                gymListContainer.appendChild(gymCard);
+            });
+        }
+        
+
+        displayGyms();
+    </script>
+</body>
+
+</html> -->

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Fitness Schedule</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #131b2b;
+      color: white;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    td {
+      background-color: #f8f9fa;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .yoga { background-color: #e6f0ff; color: #0056b3; font-weight: bold; border-radius: 6px; }
+    .body { background-color: #d1fff1; color: #00796b; font-weight: bold; border-radius: 6px; }
+    .cardio { background-color: #e0fce4; color: #388e3c; font-weight: bold; border-radius: 6px; }
+    .running { background-color: #fff8e1; color: #ef6c00; font-weight: bold; border-radius: 6px; }
+    .box { background-color: #f8d7da; color: #6f42c1; font-weight: bold; border-radius: 6px; }
+    .crossfit { background-color: #fdecea; color: #c82333; font-weight: bold; border-radius: 6px; }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      td {
+        text-align: right;
+        position: relative;
+        padding-left: 50%;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        top: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #555;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Weekly Fitness Schedule</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Time Slot</th>
+          <th>Monday</th>
+          <th>Tuesday</th>
+          <th>Wednesday</th>
+          <th>Thursday</th>
+          <th>Friday</th>
+          <th>Saturday</th>
+          <th>Sunday</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>10:00 AM - 12:00 PM</td>
+          <td class="running">Running</td>
+          <td class="yoga">Yoga</td>
+          <td class="yoga">Yoga</td>
+          <td class="cardio">Cardio</td>
+          <td class="body">Body Workout</td>
+          <td class="running">Running</td>
+          <td class="cardio">Cardio</td>
+        </tr>
+        <tr>
+          <td>2:00 PM - 4:00 PM</td>
+          <td class="crossfit">Crossfit</td>
+          <td class="running">Running</td>
+          <td class="box">Boxing</td>
+          <td class="box">Boxing</td>
+          <td class="yoga">Yoga</td>
+          <td class="body">Body Workout</td>
+          <td class="body">Body Workout</td>
+        </tr>
+        <tr>
+          <td>4:00 PM - 8:00 PM</td>
+          <td class="cardio">Cardio</td>
+          <td class="running">Running</td>
+          <td class="crossfit">Crossfit</td>
+          <td class="yoga">Yoga</td>
+          <td class="yoga">Yoga</td>
+          <td class="body">Body Workout</td>
+          <td class="running">Running</td>
+        </tr>
+        <tr>
+          <td>6:00 PM - 10:00 PM</td>
+          <td class="box">Boxing</td>
+          <td class="body">Body Workout</td>
+          <td class="running">Running</td>
+          <td class="crossfit">Crossfit</td>
+          <td class="crossfit">Crossfit</td>
+          <td class="cardio">Cardio</td>
+          <td class="crossfit">Crossfit</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

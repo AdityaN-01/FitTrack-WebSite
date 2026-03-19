@@ -1,0 +1,51 @@
+/* Logout Page Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: url('img/bgimg.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    color: white;
+}
+
+.logout-container {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.logout-container h2 {
+    margin-bottom: 20px;
+}
+
+button, .cancel-btn {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button {
+    background-color: red;
+    color: white;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+.cancel-btn {
+    text-decoration: none;
+    color: white;
+    background: gray;
+    padding: 10px 20px;
+}
+
+.cancel-btn:hover {
+    background: darkgray;
+}

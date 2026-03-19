@@ -1,0 +1,7 @@
+Array
+(
+    [username] => test
+    [email] => test@gmail.com
+    [password] => 123456789
+    [confirm_password] => 123456789
+)

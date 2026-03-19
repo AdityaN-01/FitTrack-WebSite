@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Fitness Platform website Using Html,CSS&js</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="#" class="logo">F<B>P</B>.</a>
+        <div class="toggle" onclick="navToggle()"></div>
+        <ol>
+            <li><a href="#home" onclick="navToggle()">home</a></li>
+            <li><a href="#about" onclick="navToggle()">about</a></li>
+            <li><a href="#workout" onclick="navToggle()">workout</a></li>
+            <li><a href="#trainers" onclick="navToggle()">trainers</a></li>
+            <li><a href="#diet" onclick="navToggle()">diet</a></li>
+            <li><a href="#contact" onclick="navToggle()">contact</a></li>
+            </li>
+        </ol>
+    </div>
+
+    <!-----------Home section-->
+    <section id="home" class="home view">
+        <div class="highlights">
+            <h3>feel the power with</h3>
+            <h1>Fitness<B>Platform</B></h1>
+            <p class="tagline">
+                Unleash your potential and transform your life with our innovative fitness solutions. Join a community
+                that empowers you to achieve your health goals and embrace a stronger, healthier you!
+            </p>
+            <a href="login.html" class="cta-btn">Join now</a>
+        </div>
+        <div class="banner"></div>
+    </section>
+
+    <!-----------about section-->
+    <section id="about" class="about view">
+        <div class="main">
+            <h2><span>A</span>bout Us</h2>
+            <h6>Empowering individuals to achieve their fitness goals through personalized training and nutrition.</h6>
+        </div>
+        <div class="content">
+            <div class="cols text-col">
+                <p>
+                <h3>We are dedicated to transforming lives through fitness and wellness. Our team of certified
+                    trainers and nutritionists work closely with individuals to create personalized workout plans and
+                    nutritional guidance tailored to their unique goals. Whether you are looking to lose weight, build
+                    muscle, or improve your overall health, we provide the support and resources you need to succeed.
+                    Our state-of-the-art facilities and community-driven approach ensure that you feel motivated and
+                    empowered every step of the way. Join us in our mission to inspire a healthier lifestyle and achieve
+                    your fitness aspirations!</h3>
+                </p>
+                <a href="details.html" class="more-link">Read More</a>
+            </div>
+            <div class="cols image-col">
+                <div class="box">
+                    <!-- <img src="/img/aboutt.jpg" alt="About Us" class="about-image"> -->
+                    <img src="img/aboutt.jpg" alt="About Us" class="about-image">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Section -->
+    <section id="workout" class="workout">
+        <div class="main">
+            <h2><span>W</span>orkout</h2>
+            <h6>Get fit, stay healthy, and transform your body with our tailored workouts.</h6>
+        </div>
+        <div class="content">
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="Full Body Strength"
+                    data-gyms="I Think Fitness,Body Image,Bodysculptor">
+                    <div class="box">
+                        <img src="img/workout1.jpg" alt="Full Body Strength">
+                    </div>
+                    <div class="title">Workout 1: Full Body Strength</div>
+                    <p>Targets all major muscle groups for strength and endurance.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="Cardio Blast" data-gyms="Antigravity Club,Flyzone Fitness,Waves Gym">
+                    <div class="box">
+                        <img src="img/workout2.jpg" alt="Cardio Blast">
+                    </div>
+                    <div class="title">Workout 2: Cardio Blast</div>
+                    <p>High-intensity workout to boost your heart rate.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="HIIT" data-gyms="Sohfit,CrossFit Box,Gold's Gym">
+                    <div class="box">
+                        <img src="img/workout3.jpg" alt="HIIT">
+                    </div>
+                    <div class="title">Workout 3: HIIT</div>
+                    <p>Maximize fat burn with high-intensity interval training.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout4.jpg" alt="Flexibility and Mobility" class="workout-img"
+                            data-details="workout4">
+                    </div>
+                    <div class="title">Workout 4: Flexibility</div>
+                    <p>Enhance your flexibility and mobility with this stretching routine.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout5.jpg" alt="HIIT" class="workout-img" data-details="workout5">
+                    </div>
+                    <div class="title">Workout 5: HIIT</div>
+                    <p>Maximize your workout in minimal time with high-intensity interval training.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout6.jpg" alt="Endurance Training" class="workout-img"
+                            data-details="workout6">
+                    </div>
+                    <div class="title">Workout 6: Endurance Training</div>
+                    <p>Build your stamina with this endurance-focused workout.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-----------trainers section-->
+    <section id="trainers" class="trainers">
+        <div class="main">
+            <h2><span>B</span>est <span>T</span>rainers</h2>
+            <h6>Empowering you with expert guidance, our trainers are dedicated to helping you achieve your fitness
+                aspirations.</h6>
+        </div>
+
+        <div class="content">
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer1.jpg" alt="Shaun Stafford">
+                </div>
+                <div class="hendline">
+                    <div class="title">Shaun Stafford</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/shaunstaffordfitness/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/shaunstafford?lang=en" target="_blank"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/shaunstafford" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>Dedicated to helping you achieve your fitness goals, our trainers bring expertise and passion to
+                    every session. Experience personalized training that motivates and inspires you to reach new
+                    heights!</p>
+                <a href="https://en.wikipedia.org/wiki/Shaun_Stafford" class="explore">Explore</a>
+            </div>
+
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer2.jpg" alt="Nick Mitchell">
+                </div>
+                <div class="hendline">
+                    <div class="title">Nick Mitchell</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/nick.mitchell.180625/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/heynickmitchell" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/heynickmitchell/?hl=en" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>Passionate about fitness, our trainers are committed to guiding you on your journey to health and
+                    wellness. With personalized training plans and unwavering support, they help you unlock your full
+                    potential!</p>
+                <a href="https://en.wikipedia.org/wiki/Nick_Mitchell" class="explore">Explore</a>
+            </div>
+
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer3.jpg" alt="Joe Wicks">
+                </div>
+                <div class="hendline">
+                    <div class="title">Joe Wicks</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/JoeWicksTheBodyCoach/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/thebodycoach?lang=en" target="_blank"><i
+                                class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/thebodycoach/?hl=en" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>With a wealth of experience and a passion for fitness, our trainers are here to inspire and motivate
+                    you. They provide tailored guidance to help you achieve your fitness goals and maintain a healthy
+                    lifestyle!</p>
+                <a href="https://en.wikipedia.org/wiki/Joe_Wicks_(coach)" class="explore">Explore</a>
+            </div>
+        </div>
+    </section>
+
+    <!-----------diet section-->
+    <section id="diet" class="diet view">
+        <div class="main">
+            <h2><span>S</span>pecial<span>D</span>iet</h2>
+            <h6>Discover recipes and meal plans tailored to your fitness journey.</h6>
+        </div>
+
+        <div class="content">
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Boiled Chicken</div>
+                    <p>It's also worth noting that boiled chicken can be seasoned in a variety of ways. From herbs to
+                        spices, the flavor can be tailored to individual preferences. This adaptability not only helps
+                        in preventing meal fatigue but also encourages healthier eating habits. Pairing boiled chicken
+                        with vegetables can further enhance its nutritional profile. Experimenting with different
+                        cooking methods can yield unique textures and flavors, keeping meals exciting and satisfying.
+                    </p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet1.jpg" alt="Boiled Chicken">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Bread Salads</div>
+                    <p>Experience a delightful blend of flavors with our fresh bread salads. Each serving combines
+                        crusty artisan bread with vibrant, crunchy vegetables, drizzled with a tangy dressing. Perfect
+                        as a side dish or a light meal, our bread salads are ideal for any occasion. Enjoy the
+                        satisfying textures and the health benefits packed in each bite, making it a must-try for
+                        health-conscious food lovers.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet2.jpg" alt="Bread Salads">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Dry Fruits</div>
+                    <p>Indulge in our selection of nutritious dry fruits, ideal for snacking or adding to your favorite
+                        dishes. Rich in essential vitamins and minerals, these dried delights are perfect for energy
+                        boosts throughout the day. Whether in smoothies, salads, or on their own, our carefully curated
+                        mix of dried fruits will keep you feeling full and satisfied. A healthy choice that doesn't
+                        compromise on taste!</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet3.jpg" alt="Dry Fruits">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Health Fruits</div>
+                    <p>Our health fruits selection features a variety of seasonal fruits brimming with antioxidants and
+                        nutrients. Each fruit is handpicked to ensure the highest quality, offering both refreshing
+                        taste and health benefits. From juicy berries to succulent citrus, these fruits are perfect for
+                        snacking or enhancing your meals. Elevate your diet with our health fruits, catering to your
+                        well-being and palate.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet4.jpg" alt="Health Fruits">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Fresh Juices</div>
+                    <p>Quench your thirst with our vibrant fresh juices, made from the ripest fruits available. Each
+                        juice is freshly squeezed to retain essential nutrients and flavors, providing a refreshing and
+                        revitalizing experience. Perfect for breakfast or a mid-day boost, our fresh juices are an easy
+                        way to incorporate more fruits into your diet. Sip on our delicious blends and feel energized
+                        throughout your day!</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet5.jpg" alt="Fresh Juices">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Some Proteins</div>
+                    <p>Incorporate our protein-rich offerings into your meals for a balanced diet. From lean meats to
+                        plant-based options, our protein selections provide the building blocks your body needs. Enjoy
+                        them grilled, sautéed, or in salads to enhance flavor and nutrition. Ideal for athletes and
+                        health enthusiasts alike, our proteins will support your fitness goals while delighting your
+                        taste buds.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet6.jpg" alt="Some Proteins">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!------------bmi-calculator--------->
+    
+    <section id="bmi" class="bmi-calculator">
+        <h3>BMI Calculator</h3>
+        <input type="number" id="height" placeholder="Height (inches)" required>
+        <input type="number" id="weight" placeholder="Weight (kg)" required>
+        <button id="calculate-bmi">Calculate</button>
+        <div id="bmi-result"></div>
+    </section>
+
+    <script>
+        document.getElementById('calculate-bmi').addEventListener('click', () => {
+            const heightInput = document.getElementById('height');
+            const weightInput = document.getElementById('weight');
+
+            const heightInInches = parseFloat(heightInput.value);
+            const weight = parseFloat(weightInput.value);
+
+            if (isNaN(heightInInches) || isNaN(weight) || heightInInches <= 0 || weight <= 0) {
+                document.getElementById('bmi-result').textContent = "Please enter valid positive numbers for height and weight.";
+                return;
+            }
+
+            const heightInMeters = heightInInches * 0.0254;
+            const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+
+            document.getElementById('bmi-result').textContent = `Your BMI: ${bmi}`;
+        });
+    </script>
+
+
+    <!-----------------contact section---------->
+    <section id="contact" class="contact view">
+        <div class="main">
+            <h2><span>C</span>ontact</h2>
+            <h6>We would love to hear from you! Send us a message.</h6>
+        </div>
+        <div class="content">
+            <form id="whatsappForm" onsubmit="sendToWhatsApp(); return false;">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea rows="5" id="message" placeholder="What's on your mind?" required></textarea>
+                <input type="submit" value="Send" class="btn">
+            </form>
+            <div class="bgimg"></div>
+        </div>
+    </section>
+
+    <!-----------------javascript code--------->
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle("sticky", window.scroll > 50);
+        });
+
+        const togglebar = document.querySelector('.toggle');
+        const menu = document.querySelector('ol');
+
+        function navToggle() {
+            togglebar.classList.toggle("active");
+            menu.classList.toggle("active");
+        }
+
+        window.addEventListener('load', () => {
+            speakGreeting();
+        });
+        function sendToWhatsApp() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill out all fields.");
+                return;
+            }
+
+            const phoneNumber = "9167791697"; // Replace with your number
+            const text = `Hello, my name is ${name}.\nEmail: ${email}\nMessage: ${message}`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+
+            window.open(url, '_blank');
+        }
+    </script>
+
+    <!-----------Chatbot section----------------->
+    <div class="chat-container" style="display: none;">
+        <div class="chat-header">
+            <span>Fitness Assistant</span>
+            <button class="close-btn" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-body" id="messages">
+            <div class="message bot">
+                <strong>🤖 Bot:</strong><br>Welcome to Fitness Chatbot! How can I help you today?
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Ask me about fitness...">
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+    <button class="chat-toggle" onclick="toggleChat()">💬 Chat</button>
+    <script>
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const messagesContainer = document.getElementById("messages");
+            const sendBtn = document.getElementById("sendBtn");
+            const userInputField = document.getElementById("userInput");
+            const micBtn = document.getElementById("micBtn");
+
+            function sendMessage(userMessage = null) {
+                userMessage = userMessage || userInputField.value.trim();
+                if (!userMessage) return;
+
+                appendMessage("You", userMessage, "user");
+                userInputField.value = "";
+
+                const lowerMessage = userMessage.toLowerCase();
+                let botReply = "";
+
+                if (lowerMessage.includes("hii") || lowerMessage.includes("hello")) {
+                    botReply = "🤖 **Welcome to Fitness Chatbot!**\nChoose a service below:";
+                    appendMessage("Bot", botReply, "bot");
+                    addButton("🥗 Diet Plans", "diet");
+                    addButton("🏋️ Workout Plans", "workout");
+                    addButton("💡 Fitness Tips", "tips");
+                    return;
+                }
+                else if (lowerMessage === "diet") {
+                    botReply = "🍏 Choose a Diet Plan:";
+                    appendMessage("Bot", botReply, "bot");
+                    addButton("🔥 Weight Loss", "weight loss");
+                    addButton("💪 Muscle Gain", "muscle gain");
+                    addButton("🥑 Keto Diet", "keto diet");
+                    return;
+                }
+                else if (lowerMessage === "weight loss") {
+                    botReply = `🔥 **Weight Loss Diet Plan:**\n
+                    ✅ Breakfast: Oatmeal with fruits 🍓🥣\n
+                    ✅ Lunch: Grilled chicken with veggies 🍗🥦\n
+                    ✅ Snack: Almonds & green tea 🌰🍵\n
+                    ✅ Dinner: Grilled fish & quinoa 🐟🍚`;
+                }
+                else if (lowerMessage === "muscle gain") {
+                    botReply = `💪 **Muscle Gain Diet Plan:**\n
+                    ✅ Breakfast: Scrambled eggs & whole wheat toast 🍳🍞\n
+                    ✅ Lunch: Brown rice & chicken breast 🍗🍚\n
+                    ✅ Snack: Protein shake 🥤💪\n
+                    ✅ Dinner: Salmon & sweet potatoes 🐟🥔`;
+                }
+                else if (lowerMessage === "keto diet") {
+                    botReply = `🥑 **Keto Diet Plan:**\n
+                    ✅ Breakfast: Scrambled eggs with avocado & cheese 🥑🧀\n
+                    ✅ Lunch: Grilled chicken with olive oil & spinach 🍗🥬\n
+                    ✅ Snack: Mixed nuts 🌰🥜\n
+                    ✅ Dinner: Steak with broccoli 🥩🥦`;
+                }
+                else if (lowerMessage === "workout") {
+                    botReply = "🏋️ Choose a Workout Plan:";
+                    appendMessage("Bot", botReply, "bot");
+                    addButton("🔰 Beginner Workout", "beginner workout");
+                    addButton("🏋️ Strength Training", "strength training");
+                    addButton("🔥 Fat Loss", "fat loss");
+                    return;
+                }
+                else if (lowerMessage === "beginner workout") {
+                    botReply = `🔰 **Beginner Workout Plan:**\n
+                    ✅ 10 min Warm-up (Jumping Jacks, Stretching) 🏃\n
+                    ✅ 3 sets of Bodyweight Squats (12 reps) 🏋️\n
+                    ✅ 3 sets of Push-ups (10 reps) 💪\n
+                    ✅ 3 sets of Crunches (15 reps) 🤸\n
+                    ✅ 5 min Cool-down & Stretching 🧘`;
+                }
+                else if (lowerMessage === "strength training") {
+                    botReply = `🏋️ **Strength Training Plan:**\n
+                    ✅ Deadlifts - 4 sets (8 reps) 🏋️\n
+                    ✅ Bench Press - 4 sets (10 reps) 💪\n
+                    ✅ Squats - 4 sets (10 reps) 🏋️‍♂️\n
+                    ✅ Pull-ups - 3 sets (12 reps) 🤸‍♂️\n
+                    ✅ Core Training - Planks & Russian Twists 🔥`;
+                }
+                else if (lowerMessage === "fat loss") {
+                    botReply = `🔥 **Fat Loss Workout Plan:**\n
+                    ✅ HIIT - 20 mins (Jump Squats, Burpees, Mountain Climbers) 🏃🔥\n
+                    ✅ Treadmill Running - 30 mins 🏃\n
+                    ✅ Bodyweight Circuit - Push-ups, Lunges, Planks 💪\n
+                    ✅ Strength & Core Training 🏋️`;
+                }
+                else if (lowerMessage === "tips") {
+                    botReply = "💡 Choose a Fitness Tip:";
+                    appendMessage("Bot", botReply, "bot");
+                    addButton("💦 Stay Hydrated", "hydration");
+                    addButton("🛌 Sleep & Recovery", "sleep");
+                    addButton("🏃 Be Consistent", "consistency");
+                    return;
+                }
+                else if (lowerMessage === "hydration") {
+                    botReply = `💦 **Hydration Tip:**\n
+                    ✅ Drink at least **2-3 liters of water daily** 🥤\n
+                    ✅ Avoid sugary drinks & sodas 🚫🥤\n
+                    ✅ Add lemon & mint for detox water 🍋`;
+                }
+                else if (lowerMessage === "sleep") {
+                    botReply = `🛌 **Sleep & Recovery Tip:**\n
+                    ✅ Get **7-9 hours of sleep** every night 🌙\n
+                    ✅ Avoid screens before bedtime 📵\n
+                    ✅ Maintain a consistent sleep schedule ⏰`;
+                }
+                else if (lowerMessage === "consistency") {
+                    botReply = `🏃 **Consistency Tip:**\n
+                    ✅ Set **realistic fitness goals** 🎯\n
+                    ✅ Stay committed & track progress 📊\n
+                    ✅ Celebrate small victories 🎉`;
+                }
+                else if (lowerMessage.includes("near by gym") || lowerMessage.includes("gym name") || lowerMessage.includes("find gym") || lowerMessage.includes("nearby gym")) {
+                    findNearbyGyms();
+                    return;
+                }
+                else if (lowerMessage.includes("diet") || lowerMessage.includes("workout") || lowerMessage.includes("gym")) {
+                    botReply = "I couldn't find exact data, but you can check Google or ChatGPT for more information.";
+                    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(userMessage)}`;
+                    appendMessage("Bot", `${botReply} <a href='${searchUrl}' target='_blank'>Search on Google</a>`, "bot");
+                    return;
+                }
+                else {
+                    botReply = "I couldn't understand that. Try again!";
+                }
+
+                appendMessage("Bot", botReply, "bot");
+            }
+
+            function appendMessage(sender, message, className) {
+                const messageElement = document.createElement("div");
+                messageElement.className = `message ${className}`;
+                messageElement.innerHTML = `<strong>${sender}:</strong><br>${message.replace(/\n/g, "<br>")}`;
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            function addButton(text, value) {
+                const button = document.createElement("button");
+                button.innerText = text;
+                button.className = "chat-button";
+                button.onclick = function () {
+                    sendMessage(value);
+                };
+                messagesContainer.appendChild(button);
+            }
+
+            sendBtn.addEventListener("click", () => sendMessage());
+            userInputField.addEventListener("keypress", function (event) {
+                if (event.key === "Enter") sendMessage();
+            });
+        });
+
+        function toggleChat() {
+            const chatBox = document.querySelector(".chat-container");
+            const isHidden = chatBox.style.display === "none" || chatBox.style.display === "";
+            chatBox.style.display = isHidden ? "flex" : "none";
+        }
+
+        function findNearbyGyms() {
+            if (!navigator.geolocation) {
+                alert("Geolocation is not supported by your browser.");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(position => {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                const mapUrl = `https://www.google.com/maps/search/gyms/@${latitude},${longitude},15z`;
+
+                appendMessage("Bot", `Here are the nearby gyms: <a href="${mapUrl}" target="_blank">Click here</a>`, "bot");
+            }, error => {
+                alert("Unable to retrieve location. Please allow location access.");
+            });
+        }
+    </script>
+
+</body>
+
+</html>

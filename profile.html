@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Platform</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #f36100;
+            --dark-color: #222;
+            --light-color: #fff;
+            --gray-color: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: var(--gray-color);
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--dark-color);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.sticky {
+            padding: 10px 5%;
+            background: rgba(34, 34, 34, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            color: var(--light-color);
+            font-size: 2rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo b {
+            color: var(--primary-color);
+        }
+        
+        .navbar ol {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+        
+        .navbar ol li {
+            margin: 0 10px;
+        }
+        
+        .navbar ol li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: capitalize;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar ol li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .toggle {
+            height: 30px;
+            width: 30px;
+            background: url('img/menu.png') no-repeat center;
+            background-size: 30px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1001;
+            display: none;
+        }
+        
+        .toggle.active {
+            background: url('img/close.png') no-repeat center;
+            background-size: 25px;
+        }
+        
+        /* User Dropdown Styles */
+        .user-dropdown {
+            color: var(--light-color) !important;
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .user-dropdown:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .dropdown-menu {
+            background-color: var(--dark-color);
+            border: 1px solid #444;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown-item {
+            color: var(--light-color) !important;
+            padding: 0.5rem 1.5rem !important;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--primary-color) !important;
+            color: var(--light-color) !important;
+        }
+        
+        .dropdown-divider {
+            border-color: #555 !important;
+        }
+        
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 100px 5% 80px;
+            position: relative;
+        }
+        
+        .main {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .main h2 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            text-transform: capitalize;
+            margin-bottom: 20px;
+        }
+        
+        .main h2 span {
+            color: var(--primary-color);
+        }
+        
+        .main h6 {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Home Section */
+        .home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .highlights {
+            width: 50%;
+            padding-right: 50px;
+        }
+        
+        .highlights h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .highlights h1 {
+            font-size: 3.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .highlights h1 b {
+            color: var(--primary-color);
+        }
+        
+        .highlights .tagline {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-btn:hover {
+            background: #d45500;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(243, 97, 0, 0.2);
+        }
+        
+        .banner {
+            width: 50%;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: url('img/banner.jpg') no-repeat center;
+            background-size: cover;
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        /* About Section */
+        .about .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .about .cols {
+            width: 48%;
+        }
+        
+        .about .text-col p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .about .text-col p b {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .more-link {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .more-link:hover {
+            background: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .about .image-col .box {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about .image-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .about .image-col img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Workout Section */
+        .workout .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .frame {
+            background: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .frame:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .frame .box {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .frame:hover img {
+            transform: scale(1.1);
+        }
+        
+        .frame .title {
+            padding: 20px;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        
+        .frame p {
+            padding: 0 20px;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .start-btn {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 0 20px 20px;
+            padding: 10px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .start-btn:hover {
+            background: #d45500;
+        }
+        
+        /* Trainers Section */
+        .trainers .content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .trainers .frame {
+            text-align: center;
+        }
+        
+        .trainers .box {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .trainers .hendline {
+            padding: 20px 0;
+        }
+        
+        .trainers .title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .trainers .icons a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            text-align: center;
+            background: var(--gray-color);
+            color: var(--dark-color);
+            border-radius: 50%;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .trainers .icons a:hover {
+            background: var(--primary-color);
+            color: var(--light-color);
+            transform: translateY(-5px);
+        }
+        
+        .trainers p {
+            padding: 0 20px;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .explore {
+            display: inline-block;
+            padding: 8px 25px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .explore:hover {
+            background: #d45500;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(243, 97, 0, 0.2);
+        }
+        
+        /* Diet Section */
+        .diet .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .diet .cols {
+            width: 48%;
+        }
+        
+        .diet .heading {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+        
+        .diet p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .diet .boxes {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .diet img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .diet img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* BMI Calculator */
+        .bmi-calculator {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .bmi-calculator h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .bmi-calculator input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .bmi-calculator button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .bmi-calculator button:hover {
+            background: #d45500;
+        }
+        
+        #bmi-result {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Contact Section */
+        .contact form {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .contact textarea {
+            height: 150px;
+            resize: none;
+        }
+        
+        .contact .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact .btn:hover {
+            background: #d45500;
+        }
+        
+        .bgimg {
+            width: 100%;
+            height: 300px;
+            margin-top: 50px;
+            background: url('img/contact-bg.jpg') no-repeat center;
+            background-size: cover;
+            border-radius: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .highlights {
+                width: 100%;
+                padding-right: 0;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            
+            .banner {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                clip-path: none;
+                margin-top: 30px;
+            }
+            
+            .about .cols,
+            .diet .cols {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            
+            .diet .row {
+                flex-direction: column-reverse;
+            }
+            
+            .diet .row:nth-child(even) {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar ol {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--dark-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: all 0.5s ease;
+                z-index: 1000;
+            }
+            
+            .navbar ol.active {
+                left: 0;
+            }
+            
+            .navbar ol li {
+                margin: 15px 0;
+            }
+            
+            .toggle {
+                display: block;
+            }
+            
+            .main h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#" class="logo">F<B>P</B>.</a>
+        <div class="toggle" onclick="navToggle()"></div>
+        <ol>
+            <li><a href="#home" onclick="navToggle()">Home</a></li>
+            <li><a href="#about" onclick="navToggle()">About</a></li>
+            <li><a href="#workout" onclick="navToggle()">Workout</a></li>
+            <li><a href="#trainers" onclick="navToggle()">Trainers</a></li>
+            <li><a href="#diet" onclick="navToggle()">Diet</a></li>
+            <li><a href="#contact" onclick="navToggle()">Contact</a></li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle user-dropdown" href="#" role="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt me-2"></i> Login</a></li>
+                    <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus me-2"></i> Register</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i> Profile</a></li>
+                    <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i> Settings</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="home view">
+        <div class="highlights">
+            <h3>feel the power with</h3>
+            <h1>Fitness<B>Platform</B></h1>
+            <p class="tagline">
+                Unleash your potential and transform your life with our innovative fitness solutions. Join a community
+                that empowers you to achieve your health goals and embrace a stronger, healthier you!
+            </p>
+            <a href="login.html" class="cta-btn">Join now</a>
+        </div>
+        <div class="banner"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about view">
+        <div class="main">
+            <h2><span>A</span>bout Us</h2>
+            <h6>Empowering individuals to achieve their fitness goals through personalized training and nutrition.</h6>
+        </div>
+        <div class="content">
+            <div class="cols text-col">
+                <p>
+                    <b>W</b>e are dedicated to transforming lives through fitness and wellness. Our team of certified
+                    trainers and nutritionists work closely with individuals to create personalized workout plans and
+                    nutritional guidance tailored to their unique goals. Whether you are looking to lose weight, build
+                    muscle, or improve your overall health, we provide the support and resources you need to succeed.
+                    Our state-of-the-art facilities and community-driven approach ensure that you feel motivated and
+                    empowered every step of the way. Join us in our mission to inspire a healthier lifestyle and achieve
+                    your fitness aspirations!
+                </p>
+                <a href="details.html" class="more-link">Read More</a>
+            </div>
+            <div class="cols image-col">
+                <div class="box">
+                    <img src="img/About.jpg" alt="About Us" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Section -->
+    <section id="workout" class="workout">
+        <div class="main">
+            <h2><span>W</span>orkout</h2>
+            <h6>Get fit, stay healthy, and transform your body with our tailored workouts.</h6>
+        </div>
+        <div class="content">
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="Full Body Strength" data-gyms="I Think Fitness,Body Image,Bodysculptor">
+                    <div class="box">
+                        <img src="img/workout1.jpg" alt="Full Body Strength">
+                    </div>
+                    <div class="title">Workout 1: Full Body Strength</div>
+                    <p>Targets all major muscle groups for strength and endurance.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="Cardio Blast" data-gyms="Antigravity Club,Flyzone Fitness,Waves Gym">
+                    <div class="box">
+                        <img src="img/workout2.jpg" alt="Cardio Blast">
+                    </div>
+                    <div class="title">Workout 2: Cardio Blast</div>
+                    <p>High-intensity workout to boost your heart rate.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame" data-workout="HIIT" data-gyms="Sohfit,CrossFit Box,Gold's Gym">
+                    <div class="box">
+                        <img src="img/workout3.jpg" alt="HIIT">
+                    </div>
+                    <div class="title">Workout 3: HIIT</div>
+                    <p>Maximize fat burn with high-intensity interval training.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout4.jpg" alt="Flexibility and Mobility" class="workout-img" data-details="workout4">
+                    </div>
+                    <div class="title">Workout 4: Flexibility</div>
+                    <p>Enhance your flexibility and mobility with this stretching routine.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout5.jpg" alt="HIIT" class="workout-img" data-details="workout5">
+                    </div>
+                    <div class="title">Workout 5: HIIT</div>
+                    <p>Maximize your workout in minimal time with high-intensity interval training.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+            <a href="trainer1.html" target="_self">
+                <div class="frame">
+                    <div class="box">
+                        <img src="img/workout6.jpg" alt="Endurance Training" class="workout-img" data-details="workout6">
+                    </div>
+                    <div class="title">Workout 6: Endurance Training</div>
+                    <p>Build your stamina with this endurance-focused workout.</p>
+                    <button class="start-btn">Start Workout</button>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="trainers">
+        <div class="main">
+            <h2><span>B</span>est <span>T</span>rainers</h2>
+            <h6>Empowering you with expert guidance, our trainers are dedicated to helping you achieve your fitness aspirations.</h6>
+        </div>
+
+        <div class="content">
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer1.jpg" alt="Shaun Stafford">
+                </div>
+                <div class="hendline">
+                    <div class="title">Shaun Stafford</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/shaunstaffordfitness/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/shaunstafford?lang=en" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/shaunstafford" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>Dedicated to helping you achieve your fitness goals, our trainers bring expertise and passion to every session. Experience personalized training that motivates and inspires you to reach new heights!</p>
+                <a href="https://en.wikipedia.org/wiki/Shaun_Stafford" class="explore">Explore</a>
+            </div>
+
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer2.jpg" alt="Nick Mitchell">
+                </div>
+                <div class="hendline">
+                    <div class="title">Nick Mitchell</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/nick.mitchell.180625/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/heynickmitchell" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/heynickmitchell/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>Passionate about fitness, our trainers are committed to guiding you on your journey to health and wellness. With personalized training plans and unwavering support, they help you unlock your full potential!</p>
+                <a href="https://en.wikipedia.org/wiki/Nick_Mitchell" class="explore">Explore</a>
+            </div>
+
+            <div class="frame">
+                <div class="box">
+                    <img src="img/trainer3.jpg" alt="Joe Wicks">
+                </div>
+                <div class="hendline">
+                    <div class="title">Joe Wicks</div>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/JoeWicksTheBodyCoach/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/thebodycoach?lang=en" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/thebodycoach/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <p>With a wealth of experience and a passion for fitness, our trainers are here to inspire and motivate you. They provide tailored guidance to help you achieve your fitness goals and maintain a healthy lifestyle!</p>
+                <a href="https://en.wikipedia.org/wiki/Joe_Wicks_(coach)" class="explore">Explore</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diet Section -->
+    <section id="diet" class="diet view">
+        <div class="main">
+            <h2><span>S</span>pecial<span>D</span>iet</h2>
+            <h6>Discover recipes and meal plans tailored to your fitness journey.</h6>
+        </div>
+
+        <div class="content">
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Boiled Chicken</div>
+                    <p>It's also worth noting that boiled chicken can be seasoned in a variety of ways. From herbs to spices, the flavor can be tailored to individual preferences. This adaptability not only helps in preventing meal fatigue but also encourages healthier eating habits. Pairing boiled chicken with vegetables can further enhance its nutritional profile. Experimenting with different cooking methods can yield unique textures and flavors, keeping meals exciting and satisfying.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet1.jpg" alt="Boiled Chicken">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Bread Salads</div>
+                    <p>Experience a delightful blend of flavors with our fresh bread salads. Each serving combines crusty artisan bread with vibrant, crunchy vegetables, drizzled with a tangy dressing. Perfect as a side dish or a light meal, our bread salads are ideal for any occasion. Enjoy the satisfying textures and the health benefits packed in each bite, making it a must-try for health-conscious food lovers.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet2.jpg" alt="Bread Salads">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Dry Fruits</div>
+                    <p>Indulge in our selection of nutritious dry fruits, ideal for snacking or adding to your favorite dishes. Rich in essential vitamins and minerals, these dried delights are perfect for energy boosts throughout the day. Whether in smoothies, salads, or on their own, our carefully curated mix of dried fruits will keep you feeling full and satisfied. A healthy choice that doesn't compromise on taste!</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet3.jpg" alt="Dry Fruits">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Health Fruits</div>
+                    <p>Our health fruits selection features a variety of seasonal fruits brimming with antioxidants and nutrients. Each fruit is handpicked to ensure the highest quality, offering both refreshing taste and health benefits. From juicy berries to succulent citrus, these fruits are perfect for snacking or enhancing your meals. Elevate your diet with our health fruits, catering to your well-being and palate.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet4.jpg" alt="Health Fruits">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Fresh Juices</div>
+                    <p>Quench your thirst with our vibrant fresh juices, made from the ripest fruits available. Each juice is freshly squeezed to retain essential nutrients and flavors, providing a refreshing and revitalizing experience. Perfect for breakfast or a mid-day boost, our fresh juices are an easy way to incorporate more fruits into your diet. Sip on our delicious blends and feel energized throughout your day!</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet5.jpg" alt="Fresh Juices">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols a">
+                    <div class="heading">Some Proteins</div>
+                    <p>Incorporate our protein-rich offerings into your meals for a balanced diet. From lean meats to plant-based options, our protein selections provide the building blocks your body needs. Enjoy them grilled, sautéed, or in salads to enhance flavor and nutrition. Ideal for athletes and health enthusiasts alike, our proteins will support your fitness goals while delighting your taste buds.</p>
+                </div>
+                <div class="cols b">
+                    <div class="boxes">
+                        <img src="img/diet6.jpg" alt="Some Proteins">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI Calculator -->
+    <section id="bmi" class="bmi-calculator">
+        <h3>BMI Calculator</h3>
+        <input type="number" id="height" placeholder="Height (cm)" required>
+        <input type="number" id="weight" placeholder="Weight (kg)" required>
+        <button id="calculate-bmi">Calculate</button>
+        <div id="bmi-result"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact view">
+        <div class="main">
+            <h2><span>C</span>ontact</h2>
+            <h6>We would love to hear from you! Send us a message.</h6>
+        </div>
+        <div class="content">
+            <form action="contact1.php" method="POST">
+                <input type="text" name="user" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea rows="5" name="message" placeholder="What's on your mind?" required></textarea>
+                <input type="submit" value="Send" class="btn">
+            </form>
+            <div class="bgimg"></div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Navbar toggle
+        function navToggle() {
+            const toggle = document.querySelector('.toggle');
+            const menu = document.querySelector('ol');
+            toggle.classList.toggle("active");
+            menu.classList.toggle("active");
+        }
+
+        // Sticky navbar on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle("sticky", window.scrollY > 50);
+        });
+
+        // BMI Calculator
+        document.getElementById('calculate-bmi').addEventListener('click', () => {
+            const heightInput = document.getElementById('height');
+            const weightInput = document.getElementById('weight');
+            
+            const height = parseFloat(heightInput

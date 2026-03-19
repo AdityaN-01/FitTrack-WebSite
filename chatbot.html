@@ -1,0 +1,264 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Fitness Chatbot</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="chat-container" style="display: none;">
+            <div class="chat-header">
+                <span>Fitness Assistant</span>
+                <button class="close-btn" onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="chat-body" id="messages">
+                <div class="message bot">
+                    <strong>🤖 Bot:</strong><br>Welcome to Fitness Chatbot! How can I help you today?
+                </div>
+            </div>
+            <div class="chat-footer">
+                <button id="micBtn">🎤</button>
+                <input type="text" id="userInput" placeholder="Ask me about fitness...">
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+        <button class="chat-toggle" onclick="toggleChat()">💬 Chat</button>
+        
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const messagesContainer = document.getElementById("messages");
+                const sendBtn = document.getElementById("sendBtn");
+                const userInputField = document.getElementById("userInput");
+                const micBtn = document.getElementById("micBtn");
+                
+                function speakMessage(message) {
+                    if (!window.speechSynthesis.speaking) {
+                        const speech = new SpeechSynthesisUtterance(message);
+                        speech.lang = 'en-US';
+                        window.speechSynthesis.speak(speech);
+                    }
+                }
+    
+                function stopSpeech() {
+                    window.speechSynthesis.cancel();
+                }
+    
+                function sendMessage(userMessage = null) {
+                    userMessage = userMessage || userInputField.value.trim();
+                    if (!userMessage) return;
+                    
+                    appendMessage("You", userMessage, "user");
+                    userInputField.value = "";
+                    
+                    const lowerMessage = userMessage.toLowerCase();
+                    let botReply = "";
+                    
+                    if (lowerMessage.includes("hii") || lowerMessage.includes("hello")) {
+                        botReply = "🤖 **Welcome to Fitness Chatbot!**\nChoose a service below:";
+                        appendMessage("Bot", botReply, "bot");
+                        speakMessage(botReply);
+                        addButton("🥗 Diet Plans", "diet");
+                        addButton("🏋️ Workout Plans", "workout");
+                        addButton("💡 Fitness Tips", "tips");
+                        return;
+                    } 
+               else if (lowerMessage === "diet") {
+                   botReply = "🍏 Choose a Diet Plan:";
+                   appendMessage("Bot", botReply, "bot");
+                   addButton("🔥 Weight Loss", "weight loss");
+                   addButton("💪 Muscle Gain", "muscle gain");
+                   addButton("🥑 Keto Diet", "keto diet");
+                   return;
+               } 
+               
+               else if (lowerMessage === "weight loss") {
+                   botReply = `🔥 **Weight Loss Diet Plan:**\n
+                   ✅ Breakfast: Oatmeal with fruits 🍓🥣\n
+                   ✅ Lunch: Grilled chicken with veggies 🍗🥦\n
+                   ✅ Snack: Almonds & green tea 🌰🍵\n
+                   ✅ Dinner: Grilled fish & quinoa 🐟🍚`;
+               } 
+               
+               else if (lowerMessage === "muscle gain") {
+                   botReply = `💪 **Muscle Gain Diet Plan:**\n
+                   ✅ Breakfast: Scrambled eggs & whole wheat toast 🍳🍞\n
+                   ✅ Lunch: Brown rice & chicken breast 🍗🍚\n
+                   ✅ Snack: Protein shake 🥤💪\n
+                   ✅ Dinner: Salmon & sweet potatoes 🐟🥔`;
+               } 
+               
+               else if (lowerMessage === "keto diet") {
+                   botReply = `🥑 **Keto Diet Plan:**\n
+                   ✅ Breakfast: Scrambled eggs with avocado & cheese 🥑🧀\n
+                   ✅ Lunch: Grilled chicken with olive oil & spinach 🍗🥬\n
+                   ✅ Snack: Mixed nuts 🌰🥜\n
+                   ✅ Dinner: Steak with broccoli 🥩🥦`;
+               } 
+               
+               else if (lowerMessage === "workout") {
+                   botReply = "🏋️ Choose a Workout Plan:";
+                   appendMessage("Bot", botReply, "bot");
+                   addButton("🔰 Beginner Workout", "beginner workout");
+                   addButton("🏋️ Strength Training", "strength training");
+                   addButton("🔥 Fat Loss", "fat loss");
+                   return;
+               } 
+               
+               else if (lowerMessage === "beginner workout") {
+                   botReply = `🔰 **Beginner Workout Plan:**\n
+                   ✅ 10 min Warm-up (Jumping Jacks, Stretching) 🏃\n
+                   ✅ 3 sets of Bodyweight Squats (12 reps) 🏋️\n
+                   ✅ 3 sets of Push-ups (10 reps) 💪\n
+                   ✅ 3 sets of Crunches (15 reps) 🤸\n
+                   ✅ 5 min Cool-down & Stretching 🧘`;
+               } 
+               
+               else if (lowerMessage === "strength training") {
+                   botReply = `🏋️ **Strength Training Plan:**\n
+                   ✅ Deadlifts - 4 sets (8 reps) 🏋️\n
+                   ✅ Bench Press - 4 sets (10 reps) 💪\n
+                   ✅ Squats - 4 sets (10 reps) 🏋️‍♂️\n
+                   ✅ Pull-ups - 3 sets (12 reps) 🤸‍♂️\n
+                   ✅ Core Training - Planks & Russian Twists 🔥`;
+               } 
+               
+               else if (lowerMessage === "fat loss") {
+                   botReply = `🔥 **Fat Loss Workout Plan:**\n
+                   ✅ HIIT - 20 mins (Jump Squats, Burpees, Mountain Climbers) 🏃🔥\n
+                   ✅ Treadmill Running - 30 mins 🏃\n
+                   ✅ Bodyweight Circuit - Push-ups, Lunges, Planks 💪\n
+                   ✅ Strength & Core Training 🏋️`;
+               } 
+               
+               else if (lowerMessage === "tips") {
+                   botReply = "💡 Choose a Fitness Tip:";
+                   appendMessage("Bot", botReply, "bot");
+                   addButton("💦 Stay Hydrated", "hydration");
+                   addButton("🛌 Sleep & Recovery", "sleep");
+                   addButton("🏃 Be Consistent", "consistency");
+                   return;
+               } 
+               
+               else if (lowerMessage === "hydration") {
+                   botReply = `💦 **Hydration Tip:**\n
+                   ✅ Drink at least **2-3 liters of water daily** 🥤\n
+                   ✅ Avoid sugary drinks & sodas 🚫🥤\n
+                   ✅ Add lemon & mint for detox water 🍋`;
+               } 
+               
+               else if (lowerMessage === "sleep") {
+                   botReply = `🛌 **Sleep & Recovery Tip:**\n
+                   ✅ Get **7-9 hours of sleep** every night 🌙\n
+                   ✅ Avoid screens before bedtime 📵\n
+                   ✅ Maintain a consistent sleep schedule ⏰`;
+               } 
+               
+               else if (lowerMessage === "consistency") {
+                   botReply = `🏃 **Consistency Tip:**\n
+                   ✅ Set **realistic fitness goals** 🎯\n
+                   ✅ Stay committed & track progress 📊\n
+                   ✅ Celebrate small victories 🎉`;
+               } 
+                    else if (lowerMessage.includes("near by gym") || lowerMessage.includes("gym name") || lowerMessage.includes("find gym") || lowerMessage.includes("nearby gym")) {
+                        findNearbyGyms();
+                        return;
+                    } else if (lowerMessage.includes("diet") || lowerMessage.includes("workout") || lowerMessage.includes("gym")) {
+                        botReply = "I couldn't find exact data, but you can check Google or ChatGPT for more information.";
+                        const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(userMessage)}`;
+                        appendMessage("Bot", `${botReply} <a href='${searchUrl}' target='_blank'>Search on Google</a>`, "bot");
+                        speakMessage(botReply);
+                        return;
+                    } else {
+                        botReply = "I couldn't understand that. Try again!";
+                    }
+                    
+                    appendMessage("Bot", botReply, "bot");
+                    speakMessage(botReply);
+                }
+                
+                function appendMessage(sender, message, className) {
+                    const messageElement = document.createElement("div");
+                    messageElement.className = `message ${className}`;
+                    messageElement.innerHTML = `<strong>${sender}:</strong><br>${message.replace(/\n/g, "<br>")}`;
+                    messagesContainer.appendChild(messageElement);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+                
+                function addButton(text, value) {
+                    const button = document.createElement("button");
+                    button.innerText = text;
+                    button.className = "chat-button";
+                    button.onclick = function () {
+                        sendMessage(value);
+                    };
+                    messagesContainer.appendChild(button);
+                }
+                
+                sendBtn.addEventListener("click", () => sendMessage());
+                userInputField.addEventListener("keypress", function (event) {
+                    if (event.key === "Enter") sendMessage();
+                });
+            });
+            
+            function toggleChat() {
+                const chatBox = document.querySelector(".chat-container");
+                const isHidden = chatBox.style.display === "none" || chatBox.style.display === "";
+                chatBox.style.display = isHidden ? "flex" : "none";
+                
+                if (isHidden) {
+                    const welcomeMessage = "Welcome to Fitness Chatbot! How can I help you today?";
+                    speakMessage(welcomeMessage);
+                } else {
+                    stopSpeech();
+                }
+            }
+    
+            function findNearbyGyms() {
+                if (!navigator.geolocation) {
+                    alert("Geolocation is not supported by your browser.");
+                    return;
+                }
+    
+                navigator.geolocation.getCurrentPosition(position => {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+    
+                    const mapUrl = `https://www.google.com/maps/search/gyms/@${latitude},${longitude},15z`;
+                    
+                    appendMessage("Bot", `Here are the nearby gyms: <a href="${mapUrl}" target="_blank">Click here</a>`, "bot");
+                    speakMessage("Here are some nearby gyms. Click the link to view.");
+                }, error => {
+                    alert("Unable to retrieve location. Please allow location access.");
+                });
+            }
+    
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+    
+            document.getElementById("micBtn").addEventListener("click", () => {
+                stopSpeech();
+                try {
+                    recognition.start();
+                } catch (error) {
+                    console.error("Error starting speech recognition:", error);
+                }
+            });
+    
+            recognition.onresult = function (event) {
+                const speechResult = event.results[0][0].transcript;
+                document.getElementById("userInput").value = speechResult;
+                sendMessage(speechResult);
+            };
+    
+            recognition.onerror = function (event) {
+                console.error("Speech recognition error:", event.error);
+                alert("Microphone access issue: " + event.error);
+            };
+        </script>
+    </body>
+    </html>
+     -->

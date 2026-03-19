@@ -1,0 +1,135 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin: 10px 0 5px;
+        }
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Register</h2>
+        <form id="register-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+            <p class="error" id="username-error"></p>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <p class="error" id="email-error"></p>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <p class="error" id="password-error"></p>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input type="password" id="confirm-password" name="confirm_password">
+            <p class="error" id="confirm-password-error"></p>
+
+            <button type="submit">Register</button>
+            <p class="error" id="server-error"></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("register-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let username = document.getElementById("username").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirm-password").value;
+
+            let isValid = true;
+
+            // Reset error messages
+            document.getElementById("username-error").textContent = "";
+            document.getElementById("email-error").textContent = "";
+            document.getElementById("password-error").textContent = "";
+            document.getElementById("confirm-password-error").textContent = "";
+            document.getElementById("server-error").textContent = "";
+
+            // Validate username (only letters)
+            if (!/^[A-Za-z]+$/.test(username)) {
+                document.getElementById("username-error").textContent = "Only letters allowed.";
+                isValid = false;
+            }
+
+            // Validate password (minimum 8 characters)
+            if (password.length < 8) {
+                document.getElementById("password-error").textContent = "Must be at least 8 characters.";
+                isValid = false;
+            }
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                document.getElementById("confirm-password-error").textContent = "Passwords do not match.";
+                isValid = false;
+            }
+
+            if (!isValid) return; // Stop submission if validation fails
+
+            // Send form data to PHP for backend validation
+            fetch("register.php", {
+                method: "POST",
+                body: new FormData(document.getElementById("register-form"))
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "error") {
+                    document.getElementById("server-error").textContent = data.message;
+                } else {
+                    alert(data.message);
+                    window.location.href = "login1.html"; // Redirect to login
+                }
+            })
+            .catch(error => {
+                document.getElementById("server-error").textContent = "Something went wrong.";
+            });
+        });
+    </script>
+</body>
+</html> -->
